@@ -18,7 +18,7 @@
 body{margin:0;background:var(--bg) radial-gradient(#ffd8ea 1.6px,transparent 1.8px) 0 0/26px 26px;color:var(--ink);font:17px/1.6 "Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
 button{font:inherit;cursor:pointer;border:0;border-radius:18px;min-height:46px;padding:10px 20px;transition:transform .12s,box-shadow .12s}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
-.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 max(4vw,16px)}
 .btn{background:var(--mg);color:#fff;font-weight:700;box-shadow:0 5px 0 var(--mgd)}
 .btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 7px 0 var(--mgd)}.btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--mgd)}
 .btn.alt{background:#fff;color:var(--ink);border:3px solid var(--line);box-shadow:0 4px 0 var(--line)}
@@ -109,7 +109,7 @@ h2{font-size:clamp(22px,3vw,30px);margin:0 0 6px;line-height:1.15}
 <main class="wrap" id="app"></main>
 
 <style>
-.quiz{max-width:720px;margin:0 auto}
+.quiz{max-width:1080px;margin:0 auto}
 .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .qcard{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,32px)}
 .qtext{font-size:clamp(20px,3vw,26px);font-weight:700;line-height:1.35;margin:0 0 18px}
@@ -189,7 +189,7 @@ h2{font:400 clamp(24px,3.2vw,32px)/1.2 "Huninn",sans-serif;color:var(--ink)}
 .big{font-size:84px!important;color:var(--mg)!important}
 .mic{background:var(--sea)!important;box-shadow:0 5px 0 var(--sead)!important}.mic.on{background:var(--bad)!important;box-shadow:0 5px 0 #d63a40!important}
 .rh{background:var(--mg2);color:var(--mg);padding:2px 12px;border-radius:99px;display:inline-block}
-.live{background:#e9f7ff!important;border:3px dashed #bde6ff;border-radius:18px!important}
+.live{margin:8px 0 14px!important;position:sticky;top:8px;z-index:3;font-family:'Baloo 2','Huninn',sans-serif;background:#e9f7ff!important;border:3px dashed #bde6ff;border-radius:18px!important}
 .tabs{border-bottom:0!important}.tab{border:3px solid var(--line)!important;border-radius:99px!important;box-shadow:0 4px 0 var(--line)}.tab.on{background:var(--mg)!important;border-color:var(--mg)!important;box-shadow:0 4px 0 var(--mgd)}
 .tbl{border-radius:20px!important;box-shadow:var(--shadow)}.tbl th{background:#ffe3f0!important}
 .kpis div{border-radius:20px!important}
@@ -347,7 +347,7 @@ function reading(i,last){
     const si=+b.dataset.rec;
     if(!dict){$('#rmsg').textContent=dictState==='pending'?'麥克風還在準備中，請等 3 秒再按一次。':'這個瀏覽器不能錄音，請用電腦版 Chrome 或 Edge 打開這個網址；暫時可以請老師驗收。';return}
     if(recSec>=0){if(recSec===si){b.textContent='評分中…';b.disabled=true;dict.stop()}return}
-    hush();recSec=si;recBuf='';recCtx={L,key,li:i};$('#lv').hidden=false;$('#live').textContent='（正在聽…）';$('#rmsg').textContent='';
+    hush();recSec=si;recBuf='';recCtx={L,key,li:i};const lv=$('#lv');b.closest('.rbar').after(lv);lv.hidden=false;lv.scrollIntoView({block:'nearest',behavior:'smooth'});$('#live').textContent='（正在聽…）';$('#rmsg').textContent='';
     b.textContent='準備中…';app.querySelectorAll('[data-rec]').forEach(x=>{if(x!==b)x.disabled=true});
     dict.start({language:'en'}).catch(e=>{const c=e&&e.code;recSec=-1;
       $('#rmsg').textContent=c==='not_granted'?'麥克風沒有開啟。請允許使用麥克風，或請老師驗收。':c==='dismissed'?'需要允許使用麥克風才能錄音，再按一次試試。':c==='rate_limited'?'錄音忙碌中，請等幾秒再試。':c==='stopped'?'':'這台電腦現在不能錄音，請稍後再試，或請老師驗收。';
